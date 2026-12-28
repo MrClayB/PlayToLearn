@@ -1,0 +1,11 @@
+name: Game Boy Advance
+players:
+  - name: RetroArch (Pokemon translate)
+    id: gba.local.thor.pokemon
+    app: com.retroarch.aarch64/com.retroarch.browser.retroactivity.RetroActivityFuture
+    files: [gba]
+    extras:
+      ROM: "{file.path}"
+      LIBRETRO: /data/user/0/com.retroarch.aarch64/cores/emerald_text_libretro_android.so
+      CONFIGFILE: /storage/emulated/0/Android/data/com.retroarch.aarch64/files/retroarch.cfg
+    flags: [clear-task, clear-top]

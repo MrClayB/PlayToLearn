@@ -1,0 +1,12 @@
+/build/
+/roms/
+/dual-screen-app/assets/
+/firered-korean/*.pkl
+__pycache__/
+*.gba
+*.gb
+*.gbc
+*.sav
+*.apk
+*.idsig
+*.keystore
