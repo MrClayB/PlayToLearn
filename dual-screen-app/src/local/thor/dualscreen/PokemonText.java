@@ -77,12 +77,20 @@ final class PokemonText {
     PokemonText(InputStream in, InputStream wordList, boolean korean) throws IOException {
         this.korean = korean;
         try (BufferedReader r = new BufferedReader(new InputStreamReader(wordList, StandardCharsets.UTF_8))) {
-            for (String l; (l = r.readLine()) != null; ) words.put(l.substring(0, l.indexOf('\t')), l.substring(l.indexOf('\t') + 1));
-        }
-        try (BufferedReader r = new BufferedReader(new InputStreamReader(in, StandardCharsets.UTF_8))) {
-            chars = r.readLine().split("\t", -1);
             for (String l; (l = r.readLine()) != null; ) {
                 int tab = l.indexOf('\t');
+                if (tab < 1) throw new IOException("Invalid word data");
+                words.put(l.substring(0, tab), l.substring(tab + 1));
+            }
+        }
+        try (BufferedReader r = new BufferedReader(new InputStreamReader(in, StandardCharsets.UTF_8))) {
+            String header = r.readLine();
+            if (header == null) throw new IOException("Missing character table");
+            chars = header.split("\t", -1);
+            if (chars.length != 256) throw new IOException("Invalid character table");
+            for (String l; (l = r.readLine()) != null; ) {
+                int tab = l.indexOf('\t');
+                if (tab < 1) throw new IOException("Invalid dialogue data");
                 String english = l.substring(tab + 1).replace('\1', '\n').replace('\2', '\f');
                 String original = particles(flat(l.substring(0, tab).replace('\1', '\n').replace('\2', '\f')));
                 boolean gaps = false;

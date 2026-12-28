@@ -21,6 +21,9 @@ final class Frames {
 
     Frames(InputStream in, int choices) throws IOException {
         try (InputStream i = in) { sheet = BitmapFactory.decodeStream(i); }
+        if (sheet == null || sheet.getWidth() != 49 || sheet.getHeight() != 48 * (choices + 2)) {
+            throw new IOException("Invalid FireRed frames");
+        }
         this.choices = choices;
         choose(0, false);
     }

@@ -24,7 +24,6 @@ final class Pokemon extends UdpScreen {
     private static final RectF KOREAN = new RectF(40, 40, 1200, 455), KOREAN_ENGLISH = new RectF(40, 485, 1200, 900), HANGUL = new RectF(40, 930, 1200, 1040);
     private final HangulTable table = new HangulTable();
     private final TextPaint ink = new TextPaint(Paint.ANTI_ALIAS_FLAG);
-    private static final String[] GAMES = {"emerald", "firered"}; // by the number in the packet
     private int game = -1, look = -1; // the network thread's, as are the next three
     private PokemonText text;
     private byte[] last = {}; // last message, and where it begins
@@ -50,9 +49,13 @@ final class Pokemon extends UdpScreen {
         if (b[5] != game) {
             Frames f;
             try {
-                text = new PokemonText(app.getAssets().open(GAMES[b[5]] + "/lines.txt"), app.getAssets().open(GAMES[b[5]] + "/words.txt"), b[5] == 1);
-                f = new Frames(app.getAssets().open(GAMES[b[5]] + "/frames.png"), b[5] == 1 ? 10 : 20);
-            } catch (IOException e) { throw new IllegalStateException("Missing files for " + GAMES[b[5]], e); }
+                DataPack.Content content = DataPack.load(app);
+                text = content.text;
+                f = content.frames;
+            } catch (IOException | RuntimeException e) {
+                app.runOnUiThread(() -> app.problem("Could not load the FireRed data pack"));
+                return null;
+            }
             game = b[5];
             look = -1;
             last = new byte[0];
